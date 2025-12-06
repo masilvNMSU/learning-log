@@ -1,0 +1,22 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+<h2>{{ topic.text }}</h2>
+
+<a class="btn btn-success my-3" href="{% url 'learning_logs:new_entry' topic.id %}">
+  + Add new entry
+</a>
+
+{% if entries %}
+  <ul class="list-group">
+    {% for entry in entries %}
+      <li class="list-group-item">
+        <small class="text-muted">{{ entry.date_added|date:"M d, Y H:i" }}</small>
+        <p class="mt-2 mb-0">{{ entry.text|linebreaks }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No entries yet for this topic.</p>
+{% endif %}
+{% endblock %}

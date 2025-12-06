@@ -1,0 +1,22 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+<h2>Your Topics</h2>
+
+<a class="btn btn-primary my-3" href="{% url 'learning_logs:new_topic' %}">
+  + Add new topic
+</a>
+
+{% if topics %}
+  <ul class="list-group">
+    {% for topic in topics %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic.text }}</a>
+        <small class="text-muted">{{ topic.date_added|date:"M d, Y H:i" }}</small>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>You don't have any topics yet.</p>
+{% endif %}
+{% endblock %}
